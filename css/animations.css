@@ -1,0 +1,377 @@
+/* ===================================================
+   STILO BETSY — Animations
+   =================================================== */
+
+/* === KEYFRAMES === */
+
+@keyframes scrollPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scaleY(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1.3);
+    }
+}
+
+@keyframes floatY {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseBorder {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(201, 169, 110, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(201, 169, 110, 0.12);
+    }
+}
+
+@keyframes rotateSlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes goldShimmer {
+    0% {
+        background-position: -400px 0;
+    }
+
+    100% {
+        background-position: 400px 0;
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* === UTILITY ANIMATION CLASSES === */
+
+.float {
+    animation: floatY 5s ease-in-out infinite;
+}
+
+.float-slow {
+    animation: floatY 7s ease-in-out infinite;
+}
+
+.float-delay {
+    animation: floatY 5s ease-in-out 2s infinite;
+}
+
+.pulse-border {
+    animation: pulseBorder 3s ease-in-out infinite;
+}
+
+.shimmer-text {
+    background: linear-gradient(90deg,
+            var(--clr-gold) 0%,
+            var(--clr-gold-light) 40%,
+            var(--clr-gold) 60%,
+            var(--clr-gold-dark) 100%);
+    background-size: 400px auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 3s linear infinite;
+}
+
+/* === SERVICE CARD ICON ANIMATION === */
+.service-badge {
+    animation: floatY 4s ease-in-out infinite;
+}
+
+.service-card:nth-child(2) .service-badge {
+    animation-delay: 1s;
+}
+
+.service-card:nth-child(3) .service-badge {
+    animation-delay: 2s;
+}
+
+/* === PROCESS ICON ANIMATION === */
+.process-step:nth-child(1) .process-icon {
+    animation: floatY 4s ease-in-out 0s infinite;
+}
+
+.process-step:nth-child(3) .process-icon {
+    animation: floatY 4s ease-in-out 0.6s infinite;
+}
+
+.process-step:nth-child(5) .process-icon {
+    animation: floatY 4s ease-in-out 1.2s infinite;
+}
+
+.process-step:nth-child(7) .process-icon {
+    animation: floatY 4s ease-in-out 1.8s infinite;
+}
+
+/* === HERO PARTICLE CANVAS === */
+#particles-js canvas {
+    position: absolute !important;
+    inset: 0;
+}
+
+/* === SCROLL REVEAL OVERRIDES (AOS) === */
+[data-aos] {
+    pointer-events: none;
+}
+
+[data-aos].aos-animate {
+    pointer-events: auto;
+}
+
+/* === STAT NUMBER COUNTER EFFECT === */
+.stat-number {
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+/* === TESTIMONIALS CARD SHIMMER BOTTOM BORDER === */
+.testimonial-card {
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: clamp(20px, 8vw, 100px);
+    right: clamp(20px, 8vw, 100px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--clr-border), transparent);
+}
+
+/* === BUTTON RIPPLE === */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+}
+
+.btn-primary:active::before {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+}
+
+/* === PORTFOLIO GRID FILTER ANIMATION === */
+.portfolio-item {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.portfolio-item.hidden {
+    opacity: 0 !important;
+    transform: scale(0.9) !important;
+    position: absolute !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* === NAV LINK GOLD GRADIENT === */
+.nav-link.active {
+    color: var(--clr-gold);
+}
+
+/* === EXPERIENCE BADGE PULSE === */
+.about-exp-badge {
+    animation: pulseBorder 3s ease-in-out infinite;
+}
+
+/* === FORM FOCUS GLOW === */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    animation: none;
+}
+
+/* === LOADING ANIMATION FOR SUBMIT BUTTON === */
+.btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn.loading span::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+
+    0%,
+    20% {
+        content: '.';
+    }
+
+    40% {
+        content: '..';
+    }
+
+    60%,
+    100% {
+        content: '...';
+    }
+}
+
+/* === SECTION DECORATION LINES === */
+.services-section::before,
+.portfolio-section::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--clr-gold-dark), transparent);
+    opacity: 0.4;
+}
+
+/* === FOOTER BRAND LOGO HOVER === */
+.footer-brand .nav-logo {
+    display: inline-flex;
+    margin-bottom: 0;
+}
+
+/* === CURSOR CUSTOM (desktop only) === */
+@media (min-width: 1024px) {
+    .portfolio-item {
+        cursor: pointer;
+    }
+
+    .service-card {
+        cursor: default;
+    }
+}
+
+/* === MOBILE MENU OVERLAY === */
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 98;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-med);
+}
+
+.nav-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
